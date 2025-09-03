@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Birthday Wish 🎂</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .wish-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+    }
+    h1 {
+      color: #ff4757;
+    }
+    p {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #2f3542;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #1e90ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: left 0.2s, top 0.2s;
+    }
+    button:hover {
+      background: #3742fa;
+    }
+    #trickyButton {
+      /* Will be set to absolute in script when moving */
+    }
+  </style>
+</head>
+<body>
+  <div class="wish-card">
+    <h1 id="wishMessage">🎂 Happy Birthday! 🎉🥳</h1>
+    <p>May your day be filled with love, joy, and happiness! 💖</p>
+    <button id="thankYouBtn" onclick="alert('You are welcome! 🎉')">Thank You</button>
+    <button id="trickyButton" onclick="showInfo()">Click here to know me</button>
+  </div>
+
+  <script>
+    // Get name from query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get("name");
+
+    if(name) {
+      document.getElementById("wishMessage").innerHTML = "🎂 Happy Birthday, " + name + "! 🎉🥳";
+    }
+    function showInfo() {
+      alert("I am your well-wisher and I wish you all the happiness in life! 🌟");
+    }
+
+    // Tricky button logic
+    let thankYouClicked = false;
+    const trickyBtn = document.getElementById('trickyButton');
+    const thankYouBtn = document.getElementById('thankYouBtn');
+    const wishCard = document.querySelector('.wish-card');
+    let moveTimeout;
+
+    thankYouBtn.addEventListener('click', function() {
+      thankYouClicked = true;
+      trickyBtn.style.display = 'none';
+    });
+
+    // Hide trickyBtn when mouseover thankYouBtn
+    thankYouBtn.addEventListener('mouseover', function() {
+      trickyBtn.style.display = 'none';
+    });
+
+    // Show trickyBtn when mouseout thankYouBtn if thankYouClicked is false
+    thankYouBtn.addEventListener('mouseout', function() {
+      if (!thankYouClicked) {
+        trickyBtn.style.display = 'inline-block';
+      }
+    });
+
+    function moveTrickyButton() {
+      if (thankYouClicked) return;
+      trickyBtn.style.position = 'absolute';
+      const cardWidth = wishCard.clientWidth;
+      const cardHeight = wishCard.clientHeight;
+      const btnWidth = trickyBtn.offsetWidth;
+      const btnHeight = trickyBtn.offsetHeight;
+      const maxLeft = cardWidth - btnWidth;
+      const maxTop = cardHeight - btnHeight;
+      const left = Math.random() * maxLeft;
+      const top = Math.random() * maxTop;
+      trickyBtn.style.left = left + 'px';
+      trickyBtn.style.top = top + 'px';
+    }
+
+    function rapidMove() {
+      moveTrickyButton();
+      if (!thankYouClicked) {
+        moveTimeout = setTimeout(rapidMove, 50);
+      }
+    }
+
+    trickyBtn.addEventListener('mouseover', function(e) {
+      if (thankYouClicked) return;
+      if (moveTimeout) clearTimeout(moveTimeout);
+      rapidMove();
+    });
+
+    trickyBtn.addEventListener('mouseout', function() {
+      if (moveTimeout) clearTimeout(moveTimeout);
+    });
+  </script>
+</body>
+</html>
